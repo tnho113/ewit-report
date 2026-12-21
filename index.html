@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--tim:#3D0A6E;--chu-tieu-de:#FFFFFF;--nhap:#E3F6EC;--chu-nhap:#137A4C;--xanh:#1FAF6E;--xanh-dam:#137A4C;--nen:#F7F2FB;--phu:#ECE3F6;--chon:#FFF4DC;--chu:#2B2238;--chu-phu:#6B5E7B;--tot:#D5F2E3;--loi:#F6B3B3;--bo-sung:#FFE08A;--chu-bo-sung:#8A6100;--canh-bao:#FFD8A8;--khong:#E3E0E8}
+:root{--tim:#3D0A6E;--chu-tieu-de:#FFFFFF;--nhap:#E3F6EC;--chu-nhap:#137A4C;--xanh:#1FAF6E;--xanh-dam:#137A4C;--nen:#F7F2FB;--phu:#ECE3F6;--chon:#FFF4DC;--chu:#2B2238;--chu-phu:#6B5E7B;--tot:#D5F2E3;--loi:#F6B3B3;--bo-sung:#FFE08A;--chu-bo-sung:#8A6100;--canh-bao:#FFD8A8;--khong:#E3E0E8;--c-nen1:#F9D3E4;--c-nen2:#E7D3F5;--c-nen3:#FFF6E8;--c-tieu-de:#3D0A6E;--c-nut:#3D0A6E;--c-vien:#1FAF6E}
 *{box-sizing:border-box}
 body{margin:0;background:var(--nen);color:var(--chu);font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:15px;line-height:1.5}
 h1,h2,.so{font-family:'Exo 2',sans-serif}
@@ -76,6 +76,30 @@ tr.chon td,tr.chon th{background:var(--chon)}
 .efkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .efkpi div{background:#fff;border:2px solid var(--phu);border-radius:18px;padding:14px 16px;font-size:13px;color:var(--chu-phu)}
 .efkpi .so{display:block;font-weight:800;font-size:28px;line-height:1.15;color:var(--tim)}
+/* 1.0.17: trang chào mừng EF */
+#chao{min-height:100vh;padding:28px 18px 32px;background:linear-gradient(160deg,var(--c-nen1) 0%,var(--c-nen2) 42%,var(--c-nen3) 100%);display:flex;flex-direction:column;align-items:center}
+#chao .k{width:100%;max-width:460px;display:flex;flex-direction:column;gap:18px}
+#chao .dau{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;margin-top:6px}
+#chao .dau img{width:84px;height:84px}
+#chao .nam{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c-tieu-de);opacity:.85}
+#chao h1{font-size:30px;line-height:1.2;color:var(--c-tieu-de)}
+#chao .thu{background:rgba(255,255,255,.85);border-radius:22px;padding:20px 20px 16px;box-shadow:0 10px 30px rgba(61,10,110,.10)}
+#chao .thu p{margin:0 0 10px}
+#chao .ky{text-align:right;font-weight:700;color:var(--c-tieu-de);margin:6px 0 0}
+#chao .ky span{display:block;font-weight:400;font-size:13px;color:var(--chu-phu)}
+#chao .tde{font-family:'Exo 2',sans-serif;font-weight:700;font-size:18px;color:var(--c-tieu-de);margin:4px 2px -6px}
+#chao .ba{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#chao .ba div{background:#fff;border-radius:18px;padding:14px 6px;text-align:center;font-size:13px;color:var(--chu-phu)}
+#chao .ba .so{display:block;font-weight:800;font-size:28px;line-height:1.1;color:var(--c-tieu-de)}
+#chao .mucg{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:12px 16px}
+#chao .huy{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FFE08A,#F0B429);display:flex;align-items:center;justify-content:center;font-weight:800;color:#6B4500}
+#chao .the-lop{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px}
+#chao .the-lop div{flex:0 0 auto;background:#fff;border-radius:16px;padding:12px 14px;min-width:150px;border-left:5px solid var(--c-vien)}
+#chao .the-lop b{display:block;color:var(--c-tieu-de);font-size:16px}
+#chao .the-lop span{font-size:13px;color:var(--chu-phu)}
+#chao .nutc{width:100%;min-height:52px;border:0;border-radius:16px;background:var(--c-nut);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+#chao .nutc:focus-visible{outline:3px solid var(--xanh);outline-offset:3px}
+#chao .chan{text-align:center;font-size:12px;color:var(--chu-phu)}
 #cho{position:fixed;inset:0;background:rgba(43,34,56,.35);display:flex;align-items:center;justify-content:center;z-index:9}
 #cho div{background:#fff;border-radius:18px;padding:18px 22px;font-weight:600}
 .cuon{overflow-x:auto}
@@ -95,6 +119,20 @@ tr.chon td,tr.chon th{background:var(--chon)}
     <div id="dnLoi" class="an" role="alert"></div>
     <button id="vao" class="nut">Vào xem báo cáo</button>
     <p class="phu" style="margin:0">Bạn nhận link qua email thì chỉ cần bấm vào link, không cần gõ mã. Chưa có mã hoặc quên mã: nhắn Ban Tổ chức E-WIT.</p>
+  </div>
+</section>
+
+<section id="chao" class="an" aria-label="Lời chào">
+  <div class="k">
+    <div class="dau"><img id="logo3" alt="Logo E-WIT" class="an"><div class="nam" id="chNam">Hành trình phụng sự</div><h1 id="chTen">Chào bạn,</h1></div>
+    <div class="thu"><div id="chLoi"></div><p class="ky"><b id="chKy">Ban Tổ chức E-WIT</b><span id="chKyGhiNhan"></span></p></div>
+    <div class="tde">Hành trình của bạn</div>
+    <div class="ba"><div><span class="so" id="chGio">0</span>giờ phụng sự</div><div><span class="so" id="chBuoi">0</span>buổi</div><div><span class="so" id="chLop">0</span>lớp đồng hành</div></div>
+    <div class="mucg an" id="chMuc"><span class="huy" aria-hidden="true">★</span><span>Mức ghi nhận: <b id="chMucTen"></b></span></div>
+    <div class="tde" id="chLopTieuDe">Các lớp bạn đã gieo mầm</div>
+    <div class="the-lop" id="chCacLop" aria-label="Các lớp đã đồng hành, vuốt ngang để xem thêm"></div>
+    <button class="nutc" id="chXem">Xem chi tiết hành trình của bạn</button>
+    <div class="chan">Link này dành riêng cho bạn · E-WIT English</div>
   </div>
 </section>
 
@@ -126,11 +164,15 @@ tr.chon td,tr.chon th{background:var(--chon)}
     <div class="the" style="display:flex;flex-direction:column;gap:10px">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center">
         <h2 id="bangTieuDe">Danh sách EF</h2>
-        <button class="nut an" id="taiCsv">Tải danh sách đang xem (CSV)</button>
+        <div style="display:flex;flex-wrap:wrap;gap:8px" id="taiBTC" class="an">
+          <button class="nut" id="taiCsv">Tải danh sách EF (CSV)</button>
+          <button class="nut2" id="taiBuoi">Tải chi tiết từng buổi</button>
+          <button class="nut2" id="taiLop">Tải tổng theo lớp</button>
+        </div>
       </div>
       <div class="phu" id="mucGiai"></div>
       <div class="cuon"><table style="min-width:860px"><thead><tr>
-        <th scope="col" style="width:26%">Tên EF</th><th scope="col">Cấp</th><th scope="col">Mức (cả năm)</th>
+        <th scope="col" style="width:26%">Tên EF</th><th scope="col">Cấp</th><th scope="col">Mức (cả kỳ)</th>
         <th scope="col" style="text-align:right">Số lớp</th><th scope="col" style="text-align:right">Số giờ</th>
         <th scope="col" style="width:24%">Đang học / dự thính</th><th scope="col">Số liệu</th>
       </tr></thead><tbody id="bang"></tbody></table></div>
@@ -193,9 +235,9 @@ function goi(ham, thamSo, ok) { goiApi(HANH[ham](thamSo), ok); }
 /* ---------- đăng nhập ---------- */
 goiApi({ hanh: 'giaoDien' }, function (g) {   // màu từ tab 🎨 và logo, lấy mỗi lần mở trang
   if (!g || !g.ok) return;
-  Object.keys(g.mau || {}).forEach(function (k) { if (/^--[a-z-]+$/.test(k) && /^#[0-9A-Fa-f]{6}$/.test(g.mau[k])) document.documentElement.style.setProperty(k, g.mau[k]); });
+  Object.keys(g.mau || {}).forEach(function (k) { if (/^--[a-z0-9-]+$/.test(k) && /^#[0-9A-Fa-f]{6}$/.test(g.mau[k])) document.documentElement.style.setProperty(k, g.mau[k]); });
   if (/^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+\/=]+$/.test(g.logo || '')) {
-    $('logo1').src = g.logo; $('logo2').src = g.logo; $('logo1').classList.remove('an'); $('logo2').classList.remove('an');
+    $('logo1').src = g.logo; $('logo2').src = g.logo; $('logo3').src = g.logo; $('logo1').classList.remove('an'); $('logo2').classList.remove('an'); $('logo3').classList.remove('an');
     var ic = document.createElement('link'); ic.rel = 'icon'; ic.href = g.logo; document.head.appendChild(ic);
   }
 }, true);
@@ -217,7 +259,7 @@ $('thoat').addEventListener('click', function () { nhoMa(''); veDangNhap(''); })
 function veDangNhap(thongBao) {
   S.tok = null; S.d = null;
   try { sessionStorage.removeItem('ccz_tk'); } catch (e) {}
-  $('bc').classList.add('an'); $('dn').classList.remove('an'); baoLoiDn(thongBao || ''); $('ma').focus();
+  $('bc').classList.add('an'); $('chao').classList.add('an'); $('dn').classList.remove('an'); baoLoiDn(thongBao || ''); $('ma').focus();
 }
 function taiDuLieu(daThuLai) {
   goi('ccz_waDuLieu', [S.tok], function (r) {
@@ -227,8 +269,10 @@ function taiDuLieu(daThuLai) {
       veDangNhap(r && r.thongBao); return;
     }
     S.d = r; S.vai = r.vaiTro;
-    $('dn').classList.add('an'); $('bc').classList.remove('an');
     var ef = r.cheDo === 'EF';
+    $('dn').classList.add('an');
+    if (ef) { veChao(); $('chao').classList.remove('an'); $('bc').classList.add('an'); window.scrollTo(0, 0); }
+    else { $('chao').classList.add('an'); $('bc').classList.remove('an'); }
     document.querySelectorAll('.toanBo').forEach(function (x) { x.classList.toggle('an', ef); });
     $('efView').classList.toggle('an', !ef);
     if (ef) veEF(); else { dungBoLoc(); ve(); }
@@ -239,11 +283,11 @@ function taiDuLieu(daThuLai) {
 function dungBoLoc() {
   var d = S.d;
   $('tieuDe').textContent = 'Phụng sự của EF năm ' + d.nam;
-  $('capNhat').textContent = (d.capNhat ? 'Số liệu cập nhật lúc ' + d.capNhat + '. ' : '') + 'Năm báo cáo do BTC đặt trong file Chuyên cần.';
+  $('capNhat').textContent = (d.ky ? 'Kỳ ghi nhận ' + d.ky + '. ' : '') + (d.capNhat ? 'Số liệu cập nhật lúc ' + d.capNhat + '.' : '');
   $('ai').textContent = 'Đang xem: ' + (d.ten || '') + ' · Quyền: ' + S.vai;
-  $('taiCsv').classList.toggle('an', S.vai !== 'BTC');
+  $('taiBTC').classList.toggle('an', S.vai !== 'BTC');
   var sel = function (id, ds) { var s = $(id); xoa(s); ds.forEach(function (x) { s.appendChild(el('option', { value: x[0], text: x[1] })); }); };
-  var th = [['0', 'Cả năm']]; for (var i = 1; i <= 12; i++) th.push([String(i), 'Tháng ' + i]);
+  var th = [['0', 'Cả kỳ']]; for (var i = 1; i <= 12; i++) th.push([String(i), 'Tháng ' + i]);
   sel('lThang', th);
   var lopCo = {}; d.nguoi.forEach(function (n) { n.p.forEach(function (x) { lopCo[x[0]] = 1; }); });
   var lops = Object.keys(lopCo).map(Number).sort(function (a, b) { return d.lops[a].ma.localeCompare(d.lops[b].ma); });
@@ -368,10 +412,34 @@ function cotThang(th, cao, nhan) {
   return el('div', { cls: 'cot', role: 'img', style: 'height:' + (cao + 50) + 'px', 'aria-label': nhan + ': ' + th.map(function (v, i) { return 'tháng ' + (i + 1) + ' ' + gio(v) + ' giờ'; }).join(', ') },
     th.map(function (v, i) { return el('div', {}, [el('span', { cls: 'g', text: v ? String(Math.round(v / 60)) : '' }), el('div', { cls: 'v', style: 'height:' + Math.round(v / mx * cao) + 'px' }), el('span', { text: 'T' + (i + 1) })]); }));
 }
+function veChao() {
+  var d = S.d, n = d.toi;
+  $('chNam').textContent = 'Hành trình phụng sự ' + d.nam;
+  $('chTen').textContent = 'Chào ' + (d.ten || 'bạn') + ',';
+  var loi = $('chLoi'); xoa(loi);
+  String(d.loiChao || '').split(/\n+/).filter(function (x) { return x.trim(); }).slice(0, 8).forEach(function (t) { loi.appendChild(el('p', { text: t })); });
+  $('chKy').textContent = d.kyChao || 'Ban Tổ chức E-WIT';
+  $('chKyGhiNhan').textContent = d.ky ? 'Kỳ ghi nhận ' + d.ky : '';
+  var ph = 0, b = 0, lg = {};
+  if (n) n.p.forEach(function (x) { ph += x[2]; b += x[3]; lg[x[0]] = lg[x[0]] || { ph: 0, b: 0 }; lg[x[0]].ph += x[2]; lg[x[0]].b += x[3]; });
+  $('chGio').textContent = so(gio(ph)); $('chBuoi').textContent = so(b); $('chLop').textContent = String(Object.keys(lg).length);
+  $('chMuc').classList.toggle('an', !(n && n.muc)); $('chMucTen').textContent = n && n.muc ? n.muc : '';
+  var box = $('chCacLop'); xoa(box);
+  Object.keys(lg).sort(function (a, c) { return lg[c].ph - lg[a].ph; }).forEach(function (i) {
+    box.appendChild(el('div', {}, [el('b', { text: d.lops[i] ? d.lops[i].ma : '' }),
+      el('span', { text: (lg[i].b ? lg[i].b + ' buổi' : so(gio(lg[i].ph)) + ' giờ') + (n.v && n.v[i] ? ' · ' + n.v[i] : '') })]));
+  });
+  $('chLopTieuDe').classList.toggle('an', !Object.keys(lg).length);
+  if (!n || !n.p.length) box.appendChild(el('div', {}, [el('span', { text: d.coMa ? 'Kỳ này chưa có buổi phụng sự nào được ghi nhận cho bạn.' : 'Tài khoản của bạn chưa gắn với mã người trong Kho.' })]));
+  var lg2 = $('logo2'); if (lg2 && lg2.src && !lg2.classList.contains('an')) { $('logo3').src = lg2.src; $('logo3').classList.remove('an'); }
+}
 function veEF() {
   var d = S.d, box = $('efView'); xoa(box);
   $('tieuDe').textContent = 'Báo cáo phụng sự EF năm ' + d.nam;
-  $('capNhat').textContent = d.capNhat ? 'Số liệu cập nhật lúc ' + d.capNhat + '.' : '';
+  $('capNhat').textContent = (d.ky ? 'Kỳ ghi nhận ' + d.ky + '. ' : '') + (d.capNhat ? 'Số liệu cập nhật lúc ' + d.capNhat + '.' : '');
+  box.appendChild(el('div', { style: 'display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between' }, [
+    el('button', { cls: 'nut2', text: '← Về lời chào', onclick: function () { $('bc').classList.add('an'); $('chao').classList.remove('an'); window.scrollTo(0, 0); } }),
+    d.coMa ? el('button', { cls: 'nut', text: 'Tải phần của tôi (CSV)', onclick: function () { taiVe('buoi'); } }) : null]));
   $('ai').textContent = 'Chào ' + (d.ten || 'bạn');
   var n = d.toi, tong = d.tong;
   var phan = el('div', { cls: 'the', style: 'display:flex;flex-direction:column;gap:12px' }, [el('h2', { text: 'Phụng sự của bạn năm ' + d.nam })]);
@@ -385,13 +453,15 @@ function veEF() {
       el('div', {}, ['Giờ phụng sự', el('span', { cls: 'so', text: so(gio(ph)) })]),
       el('div', {}, ['Số buổi', el('span', { cls: 'so', text: so(b) })]),
       el('div', {}, ['Số lớp', el('span', { cls: 'so', text: String(Object.keys(lg).length) })]),
-      el('div', {}, ['Mức ghi nhận', el('span', { cls: 'so', style: 'font-size:22px', text: n.muc || '–' })])]));
+      el('div', {}, ['Mức ghi nhận', el('span', { cls: 'so', style: 'font-size:22px', text: n.muc || '–' })])].concat(
+      d.heSo && n.qd !== undefined ? [el('div', {}, ['Giờ quy đổi', el('span', { cls: 'so', text: so(gio(n.qd)) })])] : [])));
     var ten = Object.keys(lg).map(function (i) { return d.lops[i].ma; });
     n.hoc.concat(n.dt).forEach(function (l) { if (ten.indexOf(l) < 0) ten.push(l); });
     ten.forEach(function (l) {
       var i = -1; d.lops.forEach(function (x, k) { if (x.ma === l) i = k; });
       var ps = i >= 0 && lg[i], h = n.hoc.indexOf(l) >= 0, dt = n.dt.indexOf(l) >= 0;
       var qh = ps ? (h ? 'vừa học vừa phụng sự' : dt ? 'vừa dự thính vừa phụng sự' : 'phụng sự') : (h ? 'đang học' : 'dự thính');
+      if (ps && n.v && n.v[i]) qh += ' · ' + n.v[i];
       phan.appendChild(el('div', { cls: 'dongct' }, [el('span', {}, [el('b', { text: l }), ' · ' + qh]), el('b', { style: 'color:var(--xanh-dam)', text: ps ? so(gio(lg[i])) + ' giờ' : '–' })]));
     });
     phan.appendChild(el('b', { text: 'Giờ phụng sự từng tháng' }));
@@ -430,15 +500,20 @@ function veCanXem() {
     box.appendChild(chiTiet);
   });
 }
-$('taiCsv').addEventListener('click', function () {
-  var d = S.d, L = S.loc;
-  goi('ccz_waTaiCsv', [S.tok, { thang: L.thang, lop: L.lop >= 0 ? d.lops[L.lop].ma : '', cap: L.cap, q: L.q }], function (r) {
+function taiVe(loai) {
+  var d = S.d, L = S.loc, ef = d.cheDo === 'EF';
+  var loc = ef ? { loai: 'buoi' } : { loai: loai, thang: L.thang, lop: L.lop >= 0 ? d.lops[L.lop].ma : '', cap: L.cap, q: L.q };
+  goi('ccz_waTaiCsv', [S.tok, loc], function (r) {
     if (!r || !r.ok) { if (r && r.hetHan) veDangNhap(r.thongBao); else alert(r && r.thongBao || 'Chưa tải được.'); return; }
     var blob = new Blob([r.csv], { type: 'text/csv;charset=utf-8' });
     var a = el('a', { href: URL.createObjectURL(blob), download: r.ten });
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
   });
-});
+}
+$('taiCsv').addEventListener('click', function () { taiVe('nguoi'); });
+$('taiBuoi').addEventListener('click', function () { taiVe('buoi'); });
+$('taiLop').addEventListener('click', function () { taiVe('lop'); });
+$('chXem').addEventListener('click', function () { $('chao').classList.add('an'); $('bc').classList.remove('an'); window.scrollTo(0, 0); });
 (function () {
   var kLink = layKLink();
   if (kLink) { dangNhap(kLink); return; }
