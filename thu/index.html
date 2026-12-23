@@ -38,7 +38,7 @@ textarea{min-height:110px;resize:vertical}
 input.ma{font:700 30px/1 'Exo 2',sans-serif;letter-spacing:10px;text-align:center;color:var(--MAU_CHINH)}
 .hang{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .hang>.gian{flex:1 1 200px}
-.bao{padding:12px 14px;border-radius:12px;background:var(--MUC_CHON)}
+.bao{padding:12px 14px;border-radius:12px;background:var(--MUC_CHON);white-space:pre-line}
 .bao.loi{background:#F6B3B3}.bao.tot{background:#D5F2E3}
 .ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
 .ba div{background:var(--NEN_NHAT);border-radius:14px;padding:14px;font-size:14px;color:var(--CHU_PHU)}
@@ -76,7 +76,7 @@ summary{cursor:pointer;font-weight:700;color:var(--CHU_XANH);min-height:32px}
 (function () {
   'use strict';
   var EXEC = 'https://script.google.com/macros/s/AKfycbwJ4KVSLgNfgipc8QyoytotU0nRhMjeswIdGqcPI1aZJ72CjaJIXLejcEGgpaATjsbH/exec';
-  var VER = '1.1-2026-12-23';
+  var VER = '1.1.1-2026-12-23';
   var $ = function (i) { return document.getElementById(i); }, M = $('m'), S = { tk: '', btc: false, em: '', lienHe: '' };
   function nho(k, v) { try { if (v === undefined) return sessionStorage.getItem(k) || ''; if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (e) { return ''; } }
   /* Tạo phần tử; chữ luôn đi qua textContent nên không chèn được mã lạ. */
@@ -112,7 +112,7 @@ summary{cursor:pointer;font-weight:700;color:var(--CHU_XANH);min-height:32px}
     var f = E('form', { class: 'the', novalidate: true }, [E('h1', {}, 'Xem báo cáo của bạn'), E('p', {}, 'Nhập email bạn dùng với E-WIT. E-WIT sẽ gửi mã 6 số tới hộp thư đó để xác minh.'), E('label', {}, ['Email', o]), b, E('button', { class: 'nut', type: 'submit' }, 'Gửi mã cho tôi')]);
     f.addEventListener('submit', function (e) {
       e.preventDefault(); S.em = o.value.trim();
-      goi({ hanh: 'xinMa', email: S.em }, 'Đang gửi mã…').then(function (r) { if (!r) return; if (r.ok || r.cho) trangMa(r.thongBao); else { b.className = 'bao loi'; b.hidden = false; b.textContent = r.thongBao; } });
+      goi({ hanh: 'xinMa', email: S.em }, 'Đang gửi mã…').then(function (r) { if (!r) return; if (r.ok || r.cho) trangMa(r.thongBao); else { b.className = r.hetThu ? 'bao' : 'bao loi'; b.hidden = false; b.textContent = r.thongBao; } });
     });
     ve([f]); if (!S.em) o.focus();
   }
@@ -145,7 +145,8 @@ summary{cursor:pointer;font-weight:700;color:var(--CHU_XANH);min-height:32px}
       ls.length ? E('h2', {}, 'Classes you served · Các lớp bạn đã đồng hành') : null,
       ls.length ? E('div', { class: 'lops' }, ls.map(function (k) { return E('span', {}, k); })) : null,
       E('p', { class: 'phu' }, 'Kỳ ghi nhận: ' + r.ky.tu + ' – ' + r.ky.den),
-      nut(ef ? 'View my journey · Xem hành trình của tôi' : 'Continue · Tiếp tục', function () { nho('cbcx', '1'); veEF(r); })]))]);
+      ef ? null : lk('Join the EF test · Đăng ký ôn và thi năng định', r.linkNangDinh) || E('p', { class: 'bao' }, 'Dates will be announced by E-WIT.\nE-WIT sẽ báo lịch ôn và thi năng định.'),
+      nut(ef ? 'View my journey · Xem hành trình của tôi' : 'Continue · Tiếp tục', function () { nho('cbcx', '1'); veEF(r); }, ef ? 'nut' : 'nut2')]))]);
   }
 
   /* ---------- Trang cá nhân ---------- */
