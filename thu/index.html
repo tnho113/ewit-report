@@ -110,31 +110,38 @@ summary{cursor:pointer;font-weight:700;color:var(--CHU_XANH);min-height:32px}
   function loiTrang(t, lai) { ve([the([E('p', { class: 'bao loi' }, t), nut('Thử lại', lai), nut('Nhập email khác', function () { ra(); trangEmail(); }, 'nut2')])]); }
 
   /* ---------- Đăng nhập ---------- */
-  function trangEmail(tb) {
+  function trangEmail(tb, loi) {
     var o = E('input', { type: 'email', autocomplete: 'email', inputmode: 'email', required: true, maxlength: 120, value: S.em });
-    var b = E('p', { class: 'bao' + (tb ? '' : ' loi'), hidden: !tb, role: 'alert' }, tb || '');
+    var b = E('p', { class: 'bao' + (tb && !loi ? '' : ' loi'), hidden: !tb, role: 'alert' }, tb || '');
     var f = E('form', { class: 'the', novalidate: true }, [E('h1', {}, 'Vào trang của bạn'), E('p', {}, 'Nhập email bạn dùng với E-WIT. E-WIT sẽ gửi mã 6 số tới hộp thư đó để xác minh.'), E('label', {}, ['Email', o]), b, E('button', { class: 'nut', type: 'submit' }, 'Gửi mã cho tôi')]);
     f.addEventListener('submit', function (e) {
       e.preventDefault(); S.em = o.value.trim();
-      goi({ hanh: 'xinMa', email: S.em }, 'Đang gửi mã…').then(function (r) { if (!r) return; if (r.ok || r.cho) trangMa(r.thongBao); else { b.className = r.hetThu ? 'bao' : 'bao loi'; b.hidden = false; b.textContent = r.thongBao; } });
+      if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(S.em)) { b.className = 'bao loi'; b.hidden = false; b.textContent = 'Email chưa đúng. Bạn kiểm tra lại giúp nhé.'; return; }
+      trangMa();
     });
     ve([f]); if (!S.em) o.focus();
   }
-  function trangMa(tb) {
-    var o = E('input', { class: 'ma', type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 6, required: true, 'aria-label': 'Mã 6 số' });
-    var b = E('p', { class: 'bao', role: 'alert' }, tb), con = 60, h;
-    var lai = nut('Gửi lại mã (60)', function () { goi({ hanh: 'xinMa', email: S.em }, 'Đang gửi mã…').then(function (r) { if (r) trangMa(r.thongBao); }); }, 'nut2'); lai.disabled = true;
+  function trangMa() {   // mở ngay màn hình nhập mã, thư gửi ở phía sau
+    var em = S.em, o = E('input', { class: 'ma', type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 6, required: true, 'aria-label': 'Mã 6 số' });
+    var b = E('p', { class: 'bao', role: 'alert' }, 'Đang gửi mã 6 số tới ' + em + '…'), con = 60, h;
+    var lai = nut('Gửi lại mã (60)', trangMa, 'nut2'); lai.disabled = true;
     var f = E('form', { class: 'the', novalidate: true }, [E('h1', {}, 'Nhập mã xác minh'), b, o, E('button', { class: 'nut', type: 'submit' }, 'Xác minh'), E('div', { class: 'hang' }, [lai, nut('Đổi email', function () { clearInterval(h); trangEmail(); }, 'nut2')])]);
     h = setInterval(function () { if (!document.body.contains(lai)) return clearInterval(h); con--; lai.textContent = con > 0 ? 'Gửi lại mã (' + con + ')' : 'Gửi lại mã'; if (con <= 0) { lai.disabled = false; clearInterval(h); } }, 1000);
     f.addEventListener('submit', function (e) {
       e.preventDefault(); var ma = o.value.replace(/\D/g, '');
       if (ma.length !== 6) { b.className = 'bao loi'; b.textContent = 'Mã gồm 6 số. Bạn kiểm tra lại giúp nhé.'; return; }
-      goi({ hanh: 'xacThuc', email: S.em, ma: ma }, 'Đang xác minh…').then(function (r) {
+      goi({ hanh: 'xacThuc', email: S.em, ma: ma, ngay: NGAY || undefined }, 'Đang xác minh và mở trang…').then(function (r) {
         if (!r) return; if (!r.ok) { b.className = 'bao loi'; b.textContent = r.thongBao; o.value = ''; o.focus(); return; }
-        clearInterval(h); S.tk = r.token; S.btc = r.btc; nho('cbcx', ''); nho('cbc', JSON.stringify({ tk: r.token, btc: r.btc })); if (r.btc) trangBTC(); else trangToi();
+        clearInterval(h); S.tk = r.token; S.btc = r.btc; nho('cbcx', ''); nho('cbc', JSON.stringify({ tk: r.token, btc: r.btc })); if (r.btc) trangBTC(); else if (r.toi && r.toi.ok) nhanToi(r.toi); else trangToi();
       });
     });
     ve([f]); o.focus();
+    goi({ hanh: 'xinMa', email: em }).then(function (r) {
+      if (!r || !document.body.contains(b)) return;
+      if (!r.ok && !r.cho) { clearInterval(h); trangEmail(r.thongBao, !r.hetThu); return; }
+      b.className = 'bao'; b.textContent = r.thongBao;
+      fetch(EXEC, { method: 'POST', body: JSON.stringify({ hanh: 'chuanBi', email: em }) }).catch(function () { });   // máy chủ dựng sẵn số liệu trong lúc bạn mở hộp thư
+    });
   }
 
   /* ---------- Trang chào ---------- */
@@ -158,12 +165,15 @@ summary{cursor:pointer;font-weight:700;color:var(--CHU_XANH);min-height:32px}
     var q = { hanh: 'cuaToi', token: S.tk }; if (chon !== undefined) { q.chon = chon; nho('cbcx', ''); } if (NGAY) q.ngay = NGAY;
     goi(q, 'Đang lấy số liệu của bạn…').then(function (r) {
       if (!r) return; if (!r.ok) return loiTrang(r.thongBao, function () { trangToi(chon); });
+      nhanToi(r);
+    });
+  }
+  function nhanToi(r) {
       nutThoat([S.btc ? nut('Xem toàn bộ', trangBTC, 'nut2 nho') : null, r.nhieu && r.loai !== 'chon' ? nut('Đổi người', function () { trangToi(-1); }, 'nut2 nho') : null]);
       if (r.loai === 'chon') return veChon(r);
       var den = S.den; S.den = '';
       if (den === 'ps' && (r.loai === 'ef' || r.loai === 'chuaco')) return veEF(r);
       if (r.loai === 'hocvien' || r.loai === 'cho' || nho('cbcx')) veNha(r); else veChao(r);
-    });
   }
   function veChon(r) {
     ve([the([E('h1', {}, 'Bạn là ai?'), E('p', {}, 'Email này có nhiều người dùng chung. Bạn chọn đúng tên của mình.')].concat(r.ds.map(function (t, i) { return nut(t, function () { trangToi(i); }, 'nut2'); })))]);
