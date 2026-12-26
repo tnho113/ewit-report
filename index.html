@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Trang của tôi – E-WIT</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#3D0A6E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +27,10 @@ header{background:#fff;border-bottom:4px solid var(--MAU_CHINH)}
 .khung.rong{max-width:1240px}
 header .khung{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font:800 19px/1.1 'Exo 2',sans-serif;color:var(--MAU_CHINH)}
-.logo img{height:44px;width:auto}
+.logo img{height:48px;width:auto}
+.logo b,.logo i{display:block;white-space:nowrap}.logo b{font:800 22px/1.1 'Exo 2',sans-serif;letter-spacing:.5px}
+.logo i{font:700 11.5px/1.3 'Exo 2',sans-serif;letter-spacing:1.6px;color:var(--CHU_XANH);margin-top:2px}
+@media(max-width:480px){.logo img{height:40px}.logo b{font-size:19px}.logo i{font-size:10.5px;letter-spacing:1.2px}}
 main{display:flex;flex-direction:column;gap:16px;padding-top:20px!important;padding-bottom:56px!important}
 .the{background:#fff;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px}
 .nut,.nut2{min-height:48px;padding:0 20px;border-radius:12px;font-weight:700;cursor:pointer;border:2px solid var(--MAU_CHINH);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
@@ -73,14 +80,14 @@ summary{cursor:pointer;font-weight:700;color:var(--CHU_XANH);min-height:32px}
 </style>
 </head>
 <body>
-<header><div class="khung" id="kDau"><div class="logo"><img id="logo" alt="Logo E-WIT" hidden><span>E-WIT · Trang của tôi</span></div><div class="hang" id="nutDau"></div></div></header>
+<header><div class="khung" id="kDau"><div class="logo"><img src="/logo.png" alt="Logo E-WIT" width="51" height="48" onerror="this.remove()"><span><b>E-WIT</b><i lang="en">PAY IT FORWARD</i></span></div><div class="hang" id="nutDau"></div></div></header>
 <main class="khung" id="m" aria-live="polite"></main>
 <div id="cho" hidden role="status"><div id="choChu">Đang tải…</div></div>
 <script>
 (function () {
   'use strict';
   var EXEC = 'https://script.google.com/macros/s/AKfycbwJ4KVSLgNfgipc8QyoytotU0nRhMjeswIdGqcPI1aZJ72CjaJIXLejcEGgpaATjsbH/exec';
-  var VER = '1.5.3-2026-12-26';
+  var VER = '1.5.4-2026-12-26';
   var $ = function (i) { return document.getElementById(i); }, M = $('m'), S = { tk: '', btc: false, em: '', lienHe: '' };
   function nho(k, v) { try { if (v === undefined) return sessionStorage.getItem(k) || ''; if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (e) { return ''; } }
   /* Tạo phần tử; chữ luôn đi qua textContent nên không chèn được mã lạ. */
@@ -433,7 +440,6 @@ summary{cursor:pointer;font-weight:700;color:var(--CHU_XANH);min-height:32px}
   if (cu && cu.tk) { S.tk = cu.tk; S.btc = !!cu.btc; if (S.btc) trangBTC(); else trangToi(); } else trangEmail(maCu ? 'E-WIT không còn dùng mã bí mật. Bạn nhập email đã dùng với E-WIT, hệ thống gửi mã 6 số tới hộp thư của bạn.' : '');
   fetch(EXEC, { method: 'POST', body: JSON.stringify({ hanh: 'giaoDien' }), redirect: 'follow' }).then(function (r) { return r.json(); }).then(function (g) {
     if (!g.ok) return; Object.keys(g.mau).forEach(function (k) { document.documentElement.style.setProperty('--' + k, g.mau[k]); });
-    if (/^data:image\//.test(g.logo)) { $('logo').src = g.logo; $('logo').hidden = false; }
     if (g.lienHe) { S.lienHe = g.lienHe; M.appendChild(E('p', { class: 'phu' }, 'Liên hệ: ' + g.lienHe)); }
     if (g.phienBan !== VER) console.warn('Trang ' + VER + ', máy chủ ' + g.phienBan);
   }).catch(function () { });
