@@ -92,7 +92,7 @@ th[aria-sort] button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 (function () {
   'use strict';
   var EXEC = 'https://script.google.com/macros/s/AKfycbwJ4KVSLgNfgipc8QyoytotU0nRhMjeswIdGqcPI1aZJ72CjaJIXLejcEGgpaATjsbH/exec';
-  var VER = '1.10-2026-12-26';
+  var VER = '1.10.1-2026-12-26';
   var $ = function (i) { return document.getElementById(i); }, M = $('m'), S = { tk: '', btc: false, em: '', lienHe: '' };
   function nho(k, v) { try { if (v === undefined) return sessionStorage.getItem(k) || ''; if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (e) { return ''; } }
   /* Tạo phần tử; chữ luôn đi qua textContent nên không chèn được mã lạ. */
@@ -445,7 +445,7 @@ th[aria-sort] button:focus-visible{outline:2px solid #fff;outline-offset:3px}
   function nutQL(o) {
     var q = S.ql || {};
     var m = function (ma, ten, f) { var b = nut(ten, f, 'nut2 nho' + (o === ma ? ' chon' : '')); if (o === ma) b.setAttribute('aria-current', 'page'); return b; };
-    nutThoat([q.ef ? m('tong', 'Tổng quan EF', trangBTC) : null, q.ef ? m('ef', 'Từng EF', trangEF) : null, q.hv && o === 'lop' ? nut('← Các lớp', veLop, 'nut2 nho') : null, q.hv && !S.hv2 && o !== 'lop' ? m('hv', 'Học viên', trangHV) : null, q.hv && S.hv2 ? m('tqhv', 'Tổng quan học viên', trangTQHV) : null, q.hv && S.hv2 ? m('tunghv', 'Từng học viên', trangTungHV) : null, q.ca ? nut('Phần của tôi', function () { trangToi(); }, 'nut2 nho') : null]);
+    nutThoat([q.ef ? m('tong', 'Tổng quan EF', trangBTC) : null, q.ef ? m('ef', 'Từng EF', trangEF) : null, q.hv && o === 'lop' ? nut('← Các lớp', veDSLop, 'nut2 nho') : null, q.hv && !S.hv2 && o !== 'lop' ? m('hv', 'Học viên', trangHV) : null, q.hv && S.hv2 ? m('tqhv', 'Tổng quan học viên', trangTQHV) : null, q.hv && S.hv2 ? m('tunghv', 'Từng học viên', trangTungHV) : null, q.ca ? nut('Phần của tôi', function () { trangToi(); }, 'nut2 nho') : null]);
   }
   /* Bản cũ của trang học viên: chỉ dùng khi máy chủ chưa lên 1.7. */
   function trangHV() {
@@ -459,7 +459,7 @@ th[aria-sort] button:focus-visible{outline:2px solid #fff;outline-offset:3px}
   }
   function trangLopHV(k) {
     goi({ hanh: 'hocVien', token: S.tk, lop: k }, 'Đang mở lớp ' + k + '…').then(function (r) {
-      if (!r) return; if (!r.ok) return loiTrang(r.thongBao, veLop);
+      if (!r) return; if (!r.ok) return loiTrang(r.thongBao, veDSLop);
       nutQL('lop');
       var coN = r.ds.some(function (x) { return x[2]; }), dem1 = {}; r.ds.forEach(function (x) { dem1[x[9]] = (dem1[x[9]] || 0) + 1; });
       var chap = function (x) { return x[11] >= 3 && x[12] >= 20; }, kn = function (x) { return !x[3] ? '–' : chap(x) ? 'Chập chờn ' + x[11] + '/' + x[3] + ' buổi' : 'Ổn định'; }, nC = r.ds.filter(chap).length;
@@ -479,7 +479,7 @@ th[aria-sort] button:focus-visible{outline:2px solid #fff;outline-offset:3px}
     });
   }
 
-  function veLop() { if (S.hv2) trangDSLop(S.heHV || ''); else trangHV(); }
+  function veDSLop() { if (S.hv2) trangDSLop(S.heHV || ''); else trangHV(); }
 
   /* ---------- Học viên: tổng quan, các lớp, từng người (máy chủ từ 1.7). Lấy 1 lần, giữ 5 phút. ---------- */
   function layHV(f, lai) {
@@ -527,7 +527,7 @@ th[aria-sort] button:focus-visible{outline:2px solid #fff;outline-offset:3px}
       }
       he.addEventListener('input', veB);
       ve([the([E('h1', {}, 'Các lớp'), E('p', { class: 'phu' }, 'Bấm mã lớp để xem học viên của lớp.'), E('div', { class: 'hang' }, [E('label', { class: 'gian' }, ['Hệ lớp', he])]), kq])], true); veB();
-    }, veLop);
+    }, veDSLop);
   }
   function trangTungHV() {
     layHV(function (r) {
