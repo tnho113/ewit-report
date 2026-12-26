@@ -96,7 +96,7 @@ th small{display:block;min-width:66px;font-weight:400;font-size:12.5px;opacity:.
 (function () {
   'use strict';
   var EXEC = 'https://script.google.com/macros/s/AKfycbwJ4KVSLgNfgipc8QyoytotU0nRhMjeswIdGqcPI1aZJ72CjaJIXLejcEGgpaATjsbH/exec';
-  var VER = '1.12-2026-12-26';
+  var VER = '1.13-2026-12-26';
   var $ = function (i) { return document.getElementById(i); }, M = $('m'), S = { tk: '', btc: false, em: '', lienHe: '' };
   function nho(k, v) { try { if (v === undefined) return sessionStorage.getItem(k) || ''; if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (e) { return ''; } }
   /* Tạo phần tử; chữ luôn đi qua textContent nên không chèn được mã lạ. */
@@ -468,7 +468,8 @@ th small{display:block;min-width:66px;font-weight:400;font-size:12.5px;opacity:.
         r.ds.forEach(function (n) { var a = cat(n), z = cat(zo(n)); if (!Object.keys(a.lop).length && !Object.keys(z.lop).length) return; t.n++; t.phut += a.phut; t.buoi += a.buoi; t.z += z.phut; if (z.phut > 0) coZ.push({ n: n, z: z }); });
         coZ.sort(function (a, b) { return b.z.phut - a.z.phut; });
         if (!g) t = { n: r.tong.soEF, phut: r.tong.phut, buoi: r.tong.buoi, z: zo(r.tong).phut, thang: r.tong.thang }; else g.forEach(function (l) { var y = (r.thangLop || {})[l] || {}; Object.keys(y).forEach(function (m) { t.thang[m] = (t.thang[m] || 0) + y[m]; }); });
-        soT.textContent = ''; [[so(t.n), 'EF được ghi nhận'], [gio(t.phut), 'giờ phụng sự'], [so(t.buoi), 'buổi phụng sự'], [gio(t.z), 'giờ quản trị Zoom'], [g ? moiLop(r.tong).filter(function (l) { return g.indexOf(l) >= 0; }).length : r.tong.soLop, 'lớp']].forEach(function (x) { soT.appendChild(E('div', {}, [E('span', { class: 'so' }, x[0]), x[1]])); });
+        var lopT = moiLop(r.tong).filter(function (l) { return !g || g.indexOf(l) >= 0; }), lopMo = (r.mo || []).filter(function (l) { return lopT.indexOf(l) >= 0; }).length;
+        soT.textContent = ''; [[so(t.n), 'EF được ghi nhận'], [gio(t.phut), 'giờ phụng sự'], [so(t.buoi), 'buổi phụng sự'], [gio(t.z), 'giờ quản trị Zoom']].concat(r.mo ? [[lopMo, 'lớp đang mở'], [lopT.length - lopMo, 'lớp đã kết thúc']] : [[lopT.length, 'lớp']]).forEach(function (x) { soT.appendChild(E('div', {}, [E('span', { class: 'so' }, x[0]), x[1]])); });
         duoi.textContent = ''; var o = h ? ' · ' + h.ten : '';
         if (Object.keys(t.thang).length) duoi.appendChild(khoiAn('thang', 'Giờ phụng sự theo tháng' + o, [bangThang(t.thang)]));
         if (coZ.length) duoi.appendChild(khoiAn('zoom', 'Quản trị Zoom' + o, [E('p', { class: 'phu' }, 'Giờ mở và quản lý phòng Zoom, không cộng vào giờ phụng sự. Giờ chia theo tỉ lệ BTC đã giao là số ước tính, không tính thành buổi.'), bang(['Họ tên', 'Các lớp (giờ)', 'Buổi', 'Giờ'], coZ.map(function (x) { var z = x.z, n = x.n; return [nutTen(n.ten || n.ma, function () { chiTiet(n, trangBTC, loc1); }), lienMa(Object.keys(z.lop).sort(function (a, b) { return z.lop[b][0] - z.lop[a][0]; }).map(function (l) { return l + ' (' + gio(z.lop[l][0]) + ')'; })), so(z.buoi), gio(z.phut)]; }), [2, 3])]));
@@ -550,8 +551,8 @@ th small{display:block;min-width:66px;font-weight:400;font-size:12.5px;opacity:.
   /* Chuyên cần của 1 người ở các lớp đang xét: lớp nhiều buổi tính nặng hơn. null = chưa vào lớp nào. */
   function ccNguoi(n, g) { var t = 0, c = 0, vao = false; n.lop.forEach(function (x) { if (g && g.indexOf(x[0]) < 0) return; if (x[1] > 0) vao = true; t += x[2]; c += x[5] * x[2]; }); return vao && t ? Math.round(c / t) : null; }
   function gomHV(r, g) {   // số chung của một nhóm lớp; g = null là mọi lớp
-    var o = { lop: 0, mo: 0, n: 0, nay: 0, ef: 0, cc: 0 }, t = 0, trong = function (l) { return !g || g.indexOf(l) >= 0; };
-    Object.keys(r.lop).filter(trong).forEach(function (l) { o.lop++; t += r.lop[l].n; o.cc += r.lop[l].cc * r.lop[l].n; }); o.mo = r.mo.filter(trong).length; o.cc = t ? Math.round(o.cc / t) : 0;
+    var o = { lop: 0, mo: 0, xong: 0, n: 0, nay: 0, ef: 0, cc: 0 }, t = 0, trong = function (l) { return !g || g.indexOf(l) >= 0; };
+    Object.keys(r.lop).filter(trong).forEach(function (l) { o.lop++; t += r.lop[l].n; o.cc += r.lop[l].cc * r.lop[l].n; }); o.mo = r.mo.filter(trong).length; o.xong = Object.keys(r.lop).concat(r.chua).filter(function (l) { return trong(l) && !r.laMo[l]; }).length; o.cc = t ? Math.round(o.cc / t) : 0;
     r.ds.forEach(function (n) { if (!n.lop.some(function (x) { return trong(x[0]); })) return; o.n++; if (n.nay.some(trong)) { o.nay++; if (n.ef) o.ef++; } });
     return o;
   }
@@ -565,13 +566,13 @@ th small{display:block;min-width:66px;font-weight:400;font-size:12.5px;opacity:.
       function chon(v) { he.value = v; veB(); window.scrollTo(0, 0); he.focus({ preventScroll: true }); }
       function veB() {
         var h = r.he.filter(function (x) { return x.ten === he.value; })[0], t = gomHV(r, h ? h.lop : null); S.heHV = he.value; soT.textContent = ''; duoi.textContent = '';
-        [[so(t.n), 'học viên'], [so(t.nay), 'đang học'], [so(t.ef), 'vừa học vừa là EF'], [so(t.mo), 'lớp đang mở'], [t.lop ? t.cc + '%' : '–', 'chuyên cần trung bình']].forEach(function (x) { soT.appendChild(E('div', {}, [E('span', { class: 'so' }, x[0]), x[1]])); });
+        [[so(t.n), 'học viên'], [so(t.nay), 'đang học'], [so(t.ef), 'vừa học vừa là EF'], [so(t.mo), 'lớp đang mở'], [so(t.xong), 'lớp đã kết thúc'], [t.lop ? t.cc + '%' : '–', 'chuyên cần trung bình']].forEach(function (x) { soT.appendChild(E('div', {}, [E('span', { class: 'so' }, x[0]), x[1]])); });
         (he.value ? bangLop(h) : bangHe(t)).forEach(function (x) { if (x) duoi.appendChild(x); });
       }
       function bangHe(t) {
-        var dong = function (ten, x, v) { return [nutTen(ten, function () { chon(v); }), so(x.lop), so(x.mo), so(x.n), so(x.nay), x.lop ? x.cc + '%' : '–']; };
+        var dong = function (ten, x, v) { return [nutTen(ten, function () { chon(v); }), so(x.mo), so(x.xong), so(x.lop), so(x.n), so(x.nay), x.lop ? x.cc + '%' : '–']; };
         return [E('h2', {}, 'Theo hệ lớp'), E('p', { class: 'phu' }, 'Bấm tên hệ để xem số và các lớp của hệ, bấm Tất cả để xem mọi lớp.'),
-          bang(['Hệ', 'Lớp có số liệu', 'Đang mở', 'Học viên', 'Đang học', 'Chuyên cần'], r.he.map(function (h) { return dong(h.ten, gomHV(r, h.lop), h.ten); }).concat([dong('Tất cả', t, '*')]), [1, 2, 3, 4, 5]), E('p', { class: 'phu' }, 'Người học nhiều hệ chỉ đếm một lần ở dòng Tất cả.')];
+          bang(['Hệ', 'Lớp đang mở', 'Đã kết thúc', 'Có số liệu', 'Học viên', 'Đang học', 'Chuyên cần'], r.he.map(function (h) { return dong(h.ten, gomHV(r, h.lop), h.ten); }).concat([dong('Tất cả', t, '*')]), [1, 2, 3, 4, 5, 6]), E('p', { class: 'phu' }, 'Người học nhiều hệ chỉ đếm một lần ở dòng Tất cả.')];
       }
       function bangLop(h) {
         var trong = function (l) { return !h || h.lop.indexOf(l) >= 0; }, ds = Object.keys(r.lop).filter(trong).sort(), chua = r.chua.filter(trong), c = h ? 0 : 1;
