@@ -80,6 +80,13 @@ summary{cursor:pointer;font-weight:700;color:var(--CHU_XANH);min-height:32px}
 .nut2.chon{background:var(--MAU_CHINH);color:#fff}
 th[aria-sort] button{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;white-space:nowrap;min-height:28px}
 th[aria-sort] button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+h2.gap{margin:0}
+h2.gap button{display:flex;align-items:baseline;gap:10px;width:100%;background:none;border:0;padding:4px 0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:36px}
+h2.gap button:focus-visible{outline:3px solid var(--MAU_NHAN);outline-offset:4px;border-radius:8px}
+h2.gap .mt{font-size:.72em;flex:none;align-self:center;line-height:1;transition:transform .15s}
+h2.gap [aria-expanded=true] .mt{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){h2.gap .mt{transition:none}}
+h2.gap .tom{margin-left:auto;font-weight:500;font-size:14px;color:var(--CHU_PHU);white-space:nowrap}
 .than{display:flex;flex-direction:column;gap:14px}.than[hidden]{display:none}
 .chonhe{max-width:340px}
 .xepdt{display:none}
@@ -96,7 +103,7 @@ th small{display:block;min-width:66px;font-weight:400;font-size:12.5px;opacity:.
 (function () {
   'use strict';
   var EXEC = 'https://script.google.com/macros/s/AKfycbwJ4KVSLgNfgipc8QyoytotU0nRhMjeswIdGqcPI1aZJ72CjaJIXLejcEGgpaATjsbH/exec';
-  var VER = '1.13-2026-12-26';
+  var VER = '1.14-2026-12-26';
   var $ = function (i) { return document.getElementById(i); }, M = $('m'), S = { tk: '', btc: false, em: '', lienHe: '' };
   function nho(k, v) { try { if (v === undefined) return sessionStorage.getItem(k) || ''; if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (e) { return ''; } }
   /* Tạo phần tử; chữ luôn đi qua textContent nên không chèn được mã lạ. */
@@ -215,9 +222,9 @@ th small{display:block;min-width:66px;font-weight:400;font-size:12.5px;opacity:.
       the([E('h1', {}, 'Chào ' + r.ten), E('p', { class: 'phu' }, r.ma + (r.cap ? ' · Cấp EF ' + r.cap : ''))]),
       the([E('h2', {}, 'Việc cần làm')].concat(viec.length ? viec : [E('p', {}, 'Bạn không có việc nào đang chờ.')])),
       ps ? the([E('h2', {}, 'Phụng sự của tôi')].concat(ps)) : null,
-      r.lop ? the([E('h2', {}, 'Lớp của tôi'), r.lopThu ? E('p', { class: 'bao' }, 'Đang chạy thử: chỉ BTC và email thử thấy phần này.') : null].concat(r.lop.length ? r.lop.map(veLop) : [E('p', {}, 'E-WIT chưa thấy lớp nào của bạn trong danh sách chính thức.')], [E('p', { class: 'phu' }, 'Tính từ báo cáo Zoom. Lớp cũ hoặc lớp chưa có danh sách chính thức có thể chưa hiện.'), E('details', {}, [E('summary', {}, 'Số % là gì?'), E('p', {}, 'Số % bên phải là chuyên cần = (% buổi × 2 + % thời gian học) ÷ 3.'), E('p', {}, 'Mạng yếu hoặc vào Zoom bằng tên, tài khoản khác có thể làm số thấp hơn thực tế. Nếu thấy chưa đúng, bạn nhắn E-WIT nhé.')])])) : null,
-      the([E('h2', {}, 'Hồ sơ của tôi'), E('p', {}, 'Xem và cập nhật thông tin liên hệ, thêm email mới.'), E('div', {}, nut('Mở hồ sơ', function () { trangHoSo(r); }, 'nut2 nho'))]),
-      the([E('h2', {}, 'Yêu cầu của tôi')].concat(yc.length ? yc.map(veYC) : [E('p', {}, 'Bạn chưa gửi yêu cầu nào.')], [E('div', {}, nut(r.cap ? 'Đề nghị đổi cấp EF' : 'Tôi là EF, đề nghị ghi cấp', function () { formYC(r, 'cap'); }, 'nut2 nho'))])),
+      r.lop ? khoiAn('tLop', 'Lớp của tôi', [r.lopThu ? E('p', { class: 'bao' }, 'Đang chạy thử: chỉ BTC và email thử thấy phần này.') : null].concat(r.lop.length ? r.lop.map(veLop) : [E('p', {}, 'E-WIT chưa thấy lớp nào của bạn trong danh sách chính thức.')], [E('p', { class: 'phu' }, 'Tính từ báo cáo Zoom. Lớp cũ hoặc lớp chưa có danh sách chính thức có thể chưa hiện.'), E('details', {}, [E('summary', {}, 'Số % là gì?'), E('p', {}, 'Số % bên phải là chuyên cần = (% buổi × 2 + % thời gian học) ÷ 3.'), E('p', {}, 'Mạng yếu hoặc vào Zoom bằng tên, tài khoản khác có thể làm số thấp hơn thực tế. Nếu thấy chưa đúng, bạn nhắn E-WIT nhé.')])]), r.lop.length + ' lớp') : null,
+      khoiAn('tHoSo', 'Hồ sơ của tôi', [E('p', {}, 'Xem và cập nhật thông tin liên hệ, thêm email mới.'), E('div', {}, nut('Mở hồ sơ', function () { trangHoSo(r); }, 'nut2 nho'))]),
+      khoiAn('tYeuCau', 'Yêu cầu của tôi', [].concat(yc.length ? yc.map(veYC) : [E('p', {}, 'Bạn chưa gửi yêu cầu nào.')], [E('div', {}, nut(r.cap ? 'Đề nghị đổi cấp EF' : 'Tôi là EF, đề nghị ghi cấp', function () { formYC(r, 'cap'); }, 'nut2 nho'))]), yc.length ? yc.length + ' yêu cầu' : ''),
       buoc.length ? the([E('h2', {}, 'Bước tiếp theo'), E('div', { class: 'hang' }, buoc)]) : null]);
   }
   /* Lời cho chính học viên đọc: cùng 7 mức với trang quản lý, viết theo hướng khích lệ, hợp cả lớp đang học và lớp đã xong. */
@@ -330,9 +337,9 @@ th small{display:block;min-width:66px;font-weight:400;font-size:12.5px;opacity:.
   function phanHoc(hoc, khich) {   // khich: người đọc là chính EF nên dùng lời khích lệ
     var h = (hoc || []).filter(function (l) { return l.vai === 'hoc'; }), d = (hoc || []).filter(function (l) { return l.vai === 'dt'; }), ten = function (l) { return l.khoa + (l.ten ? ' · ' + l.ten : ''); };
     if (!h.length && !d.length) return [];
-    return [the([E('h2', {}, 'Các lớp đã học và dự thính'), E('p', { class: 'phu' }, 'Số % là chuyên cần của lớp. Số buổi tính trọn khóa, nên có thể gồm cả buổi ngoài kỳ báo cáo. Giờ học và giờ dự thính theo kỳ sẽ được bổ sung sau.'),
+    return [khoiAn('ctHoc', 'Các lớp đã học và dự thính', [E('p', { class: 'phu' }, 'Số % là chuyên cần của lớp. Số buổi tính trọn khóa, nên có thể gồm cả buổi ngoài kỳ báo cáo. Giờ học và giờ dự thính theo kỳ sẽ được bổ sung sau.'),
       h.length ? E('b', {}, 'Đi học (' + h.length + ' lớp)') : null, h.length ? E('div', { style: 'display:flex;flex-direction:column;gap:8px' }, h.map(function (l) { return E('div', { class: 'dong' }, [E('div', { class: 'tach' }, [E('b', {}, ten(l)), E('b', { style: 'white-space:nowrap' }, l.cc + '%')]), E('span', { class: 'phu' }, 'Có mặt ' + l.co + '/' + l.tong + ' buổi' + (l.dg && !khich ? ' · ' + l.dg : '')), khich && LOI_HV[l.dg] ? E('span', {}, LOI_HV[l.dg]) : null]); })) : null,
-      d.length ? E('b', {}, 'Dự thính (' + d.length + ' lớp)') : null, d.length ? bang(['Lớp', 'Số buổi'], d.map(function (l) { return [ten(l) + (l.tam ? ' (tạm tính)' : ''), so(l.co)]; }), [1]) : null])];
+      d.length ? E('b', {}, 'Dự thính (' + d.length + ' lớp)') : null, d.length ? bang(['Lớp', 'Số buổi'], d.map(function (l) { return [ten(l) + (l.tam ? ' (tạm tính)' : ''), so(l.co)]; }), [1]) : null], (h.length + d.length) + ' lớp')];
   }
   /* Kỳ đã chốt: ghi nguồn số liệu thay cho Đủ / Còn thiếu. */
   function daChot(k) { return !!k && k.trangThai === 'Đã chốt năm'; }
@@ -343,21 +350,21 @@ th small{display:block;min-width:66px;font-weight:400;font-size:12.5px;opacity:.
     x.p.forEach(function (d) { var laZ = /^Quản lý Zoom/.test(d[2]), o = laZ ? x.z : x, l = o.lop[d[1]] || (o.lop[d[1]] = [0, 0]), m = d[0].slice(0, 7); o.phut += d[3]; o.buoi += d[4]; l[0] += d[3]; l[1] += d[4]; if (!laZ) x.thang[m] = (x.thang[m] || 0) + d[3]; });
     return x;
   }
-  /* Khối có nút Ẩn / Hiện; nhớ lựa chọn trên máy của người xem. */
-  function khoiAn(ma, ten, ds) {
+  /* Phần thu gọn được: bấm dòng tiêu đề để mở hoặc thu. Mặc định mở, nhớ lựa chọn trên máy của người xem. tom = số tóm tắt ở cuối dòng. */
+  function khoiAn(ma, ten, ds, tom) {
     var kho = {}, doc = function () { try { kho = JSON.parse(localStorage.getItem('cbcAn') || '{}') || {}; } catch (e) { /* */ } }; doc();
-    var than = E('div', { class: 'than', id: 'k_' + ma }, ds), b = nut('', function () { var an = than.hidden ? 0 : 1; doc(); kho[ma] = an; dat(); try { localStorage.setItem('cbcAn', JSON.stringify(kho)); } catch (e) { /* */ } }, 'nut2 nho');
-    function dat() { than.hidden = !!kho[ma]; b.textContent = than.hidden ? 'Hiện' : 'Ẩn'; b.setAttribute('aria-expanded', String(!than.hidden)); b.setAttribute('aria-controls', 'k_' + ma); b.setAttribute('aria-label', b.textContent + ' ' + ten); }
-    dat(); return the([E('div', { class: 'tach', style: 'align-items:center' }, [E('h2', {}, ten), b]), than]);
+    var than = E('div', { class: 'than', id: 'k_' + ma }, ds), mt = E('span', { class: 'mt', 'aria-hidden': 'true' }, '▶'), b = E('button', { type: 'button', 'aria-controls': 'k_' + ma, on: { click: function () { var an = than.hidden ? 0 : 1; doc(); kho[ma] = an; dat(); try { localStorage.setItem('cbcAn', JSON.stringify(kho)); } catch (e) { /* */ } } } }, [mt, E('span', {}, ten), tom ? E('span', { class: 'tom' }, tom) : null]);
+    function dat() { than.hidden = !!kho[ma]; b.setAttribute('aria-expanded', String(!than.hidden)); }
+    dat(); return the([E('h2', { class: 'gap' }, b), than]);
   }
   function phanSo(t, tl, hoc, ky, khich) {
     var z = zo(t), laZ = function (x) { return /^Quản lý Zoom/.test(x[2]); }, coPS = Object.keys(t.lop).length > 0, uoc = t.p.some(function (x) { return laZ(x) && x[2].indexOf('%') > 0; });
     return [
       the([E('div', { class: 'ba' + (z.phut ? '' : ' b3') }, [coPS || !z.phut ? E('div', {}, [E('span', { class: 'so' }, gio(t.phut)), 'giờ phụng sự']) : null, coPS || !z.phut ? E('div', {}, [E('span', { class: 'so' }, so(t.buoi)), 'buổi phụng sự']) : null, z.phut ? E('div', {}, [E('span', { class: 'so' }, gio(z.phut)), 'giờ quản trị Zoom']) : null, E('div', {}, [E('span', { class: 'so' }, moiLop(t).length), 'lớp'])]),
         daChot(ky) ? E('p', { class: 'phu' }, nguonSo(ky)) : t.tin && t.tin !== 'Đủ' ? E('p', { class: 'phu' }, 'Số có thể còn thiếu: ' + t.tin.replace(/Thiếu CSV ở/g, 'chưa đủ dữ liệu Zoom của lớp').replace(/Vai học \/ dự thính tạm tính ở/g, 'vai trò học hoặc dự thính đang tạm tính ở') + '.') : null]),
-      coPS ? the([E('h2', {}, 'Giờ phụng sự theo tháng'), bangThang(t.thang)]) : null,
-      coPS ? the([E('h2', {}, 'Phụng sự theo lớp'), theoLop(t, tl), bangBuoi(t.p.filter(function (x) { return !laZ(x); }))]) : null,
-      z.phut ? the([E('h2', {}, 'Quản trị Zoom'), E('p', { class: 'phu' }, 'Giờ mở và quản lý phòng Zoom, không cộng vào giờ phụng sự.' + (uoc ? ' Một phần là số ước tính theo tỉ lệ BTC đã giao, nên có giờ mà không tính thành buổi.' : '')), theoLop(z, tl), bangBuoi(t.p.filter(laZ))]) : null
+      coPS ? khoiAn('ctThang', 'Giờ phụng sự theo tháng', [bangThang(t.thang)], gio(t.phut) + ' giờ') : null,
+      coPS ? khoiAn('ctLop', 'Phụng sự theo lớp', [theoLop(t, tl), bangBuoi(t.p.filter(function (x) { return !laZ(x); }))], Object.keys(t.lop).length + ' lớp') : null,
+      z.phut ? khoiAn('ctZoom', 'Quản trị Zoom', [E('p', { class: 'phu' }, 'Giờ mở và quản lý phòng Zoom, không cộng vào giờ phụng sự.' + (uoc ? ' Một phần là số ước tính theo tỉ lệ BTC đã giao, nên có giờ mà không tính thành buổi.' : '')), theoLop(z, tl), bangBuoi(t.p.filter(laZ))], gio(z.phut) + ' giờ') : null
     ].concat(phanHoc(hoc, khich));
   }
   function veEF(r) {
@@ -471,8 +478,8 @@ th small{display:block;min-width:66px;font-weight:400;font-size:12.5px;opacity:.
         var lopT = moiLop(r.tong).filter(function (l) { return !g || g.indexOf(l) >= 0; }), lopMo = (r.mo || []).filter(function (l) { return lopT.indexOf(l) >= 0; }).length;
         soT.textContent = ''; [[so(t.n), 'EF được ghi nhận'], [gio(t.phut), 'giờ phụng sự'], [so(t.buoi), 'buổi phụng sự'], [gio(t.z), 'giờ quản trị Zoom']].concat(r.mo ? [[lopMo, 'lớp đang mở'], [lopT.length - lopMo, 'lớp đã kết thúc']] : [[lopT.length, 'lớp']]).forEach(function (x) { soT.appendChild(E('div', {}, [E('span', { class: 'so' }, x[0]), x[1]])); });
         duoi.textContent = ''; var o = h ? ' · ' + h.ten : '';
-        if (Object.keys(t.thang).length) duoi.appendChild(khoiAn('thang', 'Giờ phụng sự theo tháng' + o, [bangThang(t.thang)]));
-        if (coZ.length) duoi.appendChild(khoiAn('zoom', 'Quản trị Zoom' + o, [E('p', { class: 'phu' }, 'Giờ mở và quản lý phòng Zoom, không cộng vào giờ phụng sự. Giờ chia theo tỉ lệ BTC đã giao là số ước tính, không tính thành buổi.'), bang(['Họ tên', 'Các lớp (giờ)', 'Buổi', 'Giờ'], coZ.map(function (x) { var z = x.z, n = x.n; return [nutTen(n.ten || n.ma, function () { chiTiet(n, trangBTC, loc1); }), lienMa(Object.keys(z.lop).sort(function (a, b) { return z.lop[b][0] - z.lop[a][0]; }).map(function (l) { return l + ' (' + gio(z.lop[l][0]) + ')'; })), so(z.buoi), gio(z.phut)]; }), [2, 3])]));
+        if (Object.keys(t.thang).length) duoi.appendChild(khoiAn('thang', 'Giờ phụng sự theo tháng' + o, [bangThang(t.thang)], gio(t.phut) + ' giờ'));
+        if (coZ.length) duoi.appendChild(khoiAn('zoom', 'Quản trị Zoom' + o, [E('p', { class: 'phu' }, 'Giờ mở và quản lý phòng Zoom, không cộng vào giờ phụng sự. Giờ chia theo tỉ lệ BTC đã giao là số ước tính, không tính thành buổi.'), bang(['Họ tên', 'Các lớp (giờ)', 'Buổi', 'Giờ'], coZ.map(function (x) { var z = x.z, n = x.n; return [nutTen(n.ten || n.ma, function () { chiTiet(n, trangBTC, loc1); }), lienMa(Object.keys(z.lop).sort(function (a, b) { return z.lop[b][0] - z.lop[a][0]; }).map(function (l) { return l + ' (' + gio(z.lop[l][0]) + ')'; })), so(z.buoi), gio(z.phut)]; }), [2, 3])], gio(t.z) + ' giờ'));
       }
       heT.addEventListener('input', veTong);
       ve([the([E('h1', {}, qu.tatCa ? 'Báo cáo phụng sự toàn trung tâm' : 'Báo cáo phụng sự các lớp bạn phụ trách'), E('p', { class: 'phu' }, 'Kỳ ' + r.ky.ky + ': ' + r.ky.tu + ' – ' + r.ky.den + (r.ky.lucTinh ? ' · Số tính lúc ' + r.ky.lucTinh : '')), E('p', { class: 'bao ' + (r.ky.daDuyet ? 'tot' : '') }, daChot(r.ky) ? nguonSo(r.ky) : r.ky.daDuyet ? 'Đã duyệt. EF xem được số liệu của mình.' : 'Trạng thái: ' + r.ky.trangThai + '. EF chưa xem được số liệu cho đến khi BTC duyệt.'),
@@ -561,22 +568,22 @@ th small{display:block;min-width:66px;font-weight:400;font-size:12.5px;opacity:.
   function trangTQHV() {
     layHV(function (r) {
       nutQL('tqhv');
-      var he = E('select', {}, [['', 'Tất cả hệ'], ['*', 'Tất cả, xem từng lớp']].concat(r.he.map(function (h) { return [h.ten, h.ten]; })).map(function (x) { return E('option', { value: x[0] }, x[1]); })), soT = E('div', { class: 'ba' }), duoi = E('div', { class: 'the' });
+      var he = E('select', {}, [['', 'Tất cả hệ'], ['*', 'Tất cả, xem từng lớp']].concat(r.he.map(function (h) { return [h.ten, h.ten]; })).map(function (x) { return E('option', { value: x[0] }, x[1]); })), soT = E('div', { class: 'ba' }), duoi = E('div', {});
       he.value = S.heHV || ''; if (he.selectedIndex < 0) he.value = '';
       function chon(v) { he.value = v; veB(); window.scrollTo(0, 0); he.focus({ preventScroll: true }); }
       function veB() {
         var h = r.he.filter(function (x) { return x.ten === he.value; })[0], t = gomHV(r, h ? h.lop : null); S.heHV = he.value; soT.textContent = ''; duoi.textContent = '';
         [[so(t.n), 'học viên'], [so(t.nay), 'đang học'], [so(t.ef), 'vừa học vừa là EF'], [so(t.mo), 'lớp đang mở'], [so(t.xong), 'lớp đã kết thúc'], [t.lop ? t.cc + '%' : '–', 'chuyên cần trung bình']].forEach(function (x) { soT.appendChild(E('div', {}, [E('span', { class: 'so' }, x[0]), x[1]])); });
-        (he.value ? bangLop(h) : bangHe(t)).forEach(function (x) { if (x) duoi.appendChild(x); });
+        duoi.appendChild(he.value ? khoiAn('hv', h ? 'Các lớp · ' + h.ten : 'Tất cả lớp', bangLop(h), (t.mo + t.xong) + ' lớp') : khoiAn('hv', 'Theo hệ lớp', bangHe(t), r.he.length + ' hệ'));
       }
       function bangHe(t) {
         var dong = function (ten, x, v) { return [nutTen(ten, function () { chon(v); }), so(x.mo), so(x.xong), so(x.lop), so(x.n), so(x.nay), x.lop ? x.cc + '%' : '–']; };
-        return [E('h2', {}, 'Theo hệ lớp'), E('p', { class: 'phu' }, 'Bấm tên hệ để xem số và các lớp của hệ, bấm Tất cả để xem mọi lớp.'),
+        return [E('p', { class: 'phu' }, 'Bấm tên hệ để xem số và các lớp của hệ, bấm Tất cả để xem mọi lớp.'),
           bang(['Hệ', 'Lớp đang mở', 'Đã kết thúc', 'Có số liệu', 'Học viên', 'Đang học', 'Chuyên cần'], r.he.map(function (h) { return dong(h.ten, gomHV(r, h.lop), h.ten); }).concat([dong('Tất cả', t, '*')]), [1, 2, 3, 4, 5, 6]), E('p', { class: 'phu' }, 'Người học nhiều hệ chỉ đếm một lần ở dòng Tất cả.')];
       }
       function bangLop(h) {
         var trong = function (l) { return !h || h.lop.indexOf(l) >= 0; }, ds = Object.keys(r.lop).filter(trong).sort(), chua = r.chua.filter(trong), c = h ? 0 : 1;
-        return [E('h2', {}, h ? 'Các lớp · ' + h.ten : 'Tất cả lớp'), E('p', { class: 'phu' }, 'Bấm mã lớp để xem học viên của lớp.'),
+        return [E('p', { class: 'phu' }, 'Bấm mã lớp để xem học viên của lớp.'),
           ds.length ? bang(['Lớp', 'Tên lớp'].concat(c ? ['Hệ'] : [], ['Học viên', 'Đã vào lớp', '% buổi', '% giờ học', 'Chuyên cần', 'Tính đến']), ds.map(function (l) { var x = r.lop[l]; return [nutTen(l, function () { trangLopHV(l); }), x.ten].concat(c ? [r.heCua[l]] : [], [so(x.n), so(x.vao), x.tb + '%', x.tg + '%', E('b', {}, x.cc + '%'), x.den || '–']); }), [2, 3, 4, 5, 6].map(function (i) { return i + c; })) : E('p', { class: 'bao' }, 'Hệ này chưa có lớp nào có số chuyên cần.'),
           chua.length ? E('p', { class: 'phu' }, 'Chưa có danh sách học viên: ' + chua.join(', ') + '.') : null, E('div', {}, nut('← Xem theo hệ', function () { chon(''); }, 'nut2 nho'))];
       }
