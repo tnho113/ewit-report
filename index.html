@@ -92,7 +92,7 @@ th[aria-sort] button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 (function () {
   'use strict';
   var EXEC = 'https://script.google.com/macros/s/AKfycbwJ4KVSLgNfgipc8QyoytotU0nRhMjeswIdGqcPI1aZJ72CjaJIXLejcEGgpaATjsbH/exec';
-  var VER = '1.10.1-2026-12-26';
+  var VER = '1.11-2026-12-26';
   var $ = function (i) { return document.getElementById(i); }, M = $('m'), S = { tk: '', btc: false, em: '', lienHe: '' };
   function nho(k, v) { try { if (v === undefined) return sessionStorage.getItem(k) || ''; if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (e) { return ''; } }
   /* Tạo phần tử; chữ luôn đi qua textContent nên không chèn được mã lạ. */
@@ -211,14 +211,16 @@ th[aria-sort] button:focus-visible{outline:2px solid #fff;outline-offset:3px}
       the([E('h1', {}, 'Chào ' + r.ten), E('p', { class: 'phu' }, r.ma + (r.cap ? ' · Cấp EF ' + r.cap : ''))]),
       the([E('h2', {}, 'Việc cần làm')].concat(viec.length ? viec : [E('p', {}, 'Bạn không có việc nào đang chờ.')])),
       ps ? the([E('h2', {}, 'Phụng sự của tôi')].concat(ps)) : null,
-      r.lop ? the([E('h2', {}, 'Lớp của tôi'), r.lopThu ? E('p', { class: 'bao' }, 'Đang chạy thử: chỉ BTC và email thử thấy phần này.') : null].concat(r.lop.length ? r.lop.map(veLop) : [E('p', {}, 'Chưa có lớp nào của bạn trong danh sách chính thức.')], [E('p', { class: 'phu' }, 'Số buổi có mặt tính từ báo cáo Zoom. Lớp chưa có danh sách chính thức sẽ được bổ sung dần.')])) : null,
+      r.lop ? the([E('h2', {}, 'Lớp của tôi'), r.lopThu ? E('p', { class: 'bao' }, 'Đang chạy thử: chỉ BTC và email thử thấy phần này.') : null].concat(r.lop.length ? r.lop.map(veLop) : [E('p', {}, 'E-WIT chưa thấy lớp nào của bạn trong danh sách chính thức.')], [E('p', { class: 'phu' }, 'Tính từ báo cáo Zoom. Lớp cũ hoặc lớp chưa có danh sách chính thức có thể chưa hiện.'), E('details', {}, [E('summary', {}, 'Số % là gì?'), E('p', {}, 'Số % bên phải là chuyên cần = (% buổi × 2 + % thời gian học) ÷ 3.'), E('p', {}, 'Mạng yếu hoặc vào Zoom bằng tên, tài khoản khác có thể làm số thấp hơn thực tế. Nếu thấy chưa đúng, bạn nhắn E-WIT nhé.')])])) : null,
       the([E('h2', {}, 'Hồ sơ của tôi'), E('p', {}, 'Xem và cập nhật thông tin liên hệ, thêm email mới.'), E('div', {}, nut('Mở hồ sơ', function () { trangHoSo(r); }, 'nut2 nho'))]),
       the([E('h2', {}, 'Yêu cầu của tôi')].concat(yc.length ? yc.map(veYC) : [E('p', {}, 'Bạn chưa gửi yêu cầu nào.')], [E('div', {}, nut(r.cap ? 'Đề nghị đổi cấp EF' : 'Tôi là EF, đề nghị ghi cấp', function () { formYC(r, 'cap'); }, 'nut2 nho'))])),
       buoc.length ? the([E('h2', {}, 'Bước tiếp theo'), E('div', { class: 'hang' }, buoc)]) : null]);
   }
+  /* Lời cho chính học viên đọc: cùng 7 mức với trang quản lý, viết theo hướng khích lệ, hợp cả lớp đang học và lớp đã xong. */
+  var LOI_HV = { 'Chuyên cần tốt': 'Bạn học rất đều. E-WIT chúc mừng bạn!', 'Đi đều nhưng vào trễ, ra sớm': 'Bạn vào lớp rất đều. Học trọn buổi sẽ giúp bạn được nhiều hơn nữa.', 'Đi chưa đều, đến là học trọn buổi': 'Buổi nào vào lớp bạn cũng học gần trọn. Vào đều hơn sẽ giúp bạn tiến nhanh hơn.', 'Đi chưa đều, hay vào trễ, ra sớm': 'Vào lớp đều hơn và học trọn buổi sẽ giúp bạn tiến nhanh hơn.', 'Đi ít, đến là học trọn buổi': 'Buổi nào vào lớp bạn cũng học gần trọn. E-WIT mong gặp bạn nhiều hơn.', 'Đi ít, hay vào trễ, ra sớm': 'E-WIT mong gặp bạn trong lớp nhiều hơn. Cần hỗ trợ, bạn nhắn E-WIT nhé.', 'Chưa vào buổi nào': 'Chưa ghi nhận buổi nào của bạn. Nếu bạn đã học lớp này, bạn nhắn E-WIT nhé.' };
   function veLop(l) {
-    var p = l.tong ? Math.min(100, Math.round(l.co / l.tong * 100)) : 0;
-    return E('div', { class: 'dong' }, [E('div', { class: 'tach' }, [E('b', {}, l.khoa + (l.ten ? ' · ' + l.ten : '')), E('span', { style: 'white-space:nowrap' }, l.tong ? 'Có mặt ' + l.co + '/' + l.tong + ' buổi' : 'Chưa có buổi nào')]), l.tong ? E('div', { class: 'thanh2' }, E('i', { style: 'width:' + p + '%' })) : null]);
+    return E('div', { class: 'dong' }, [E('div', { class: 'tach' }, [E('b', {}, l.khoa + (l.ten ? ' · ' + l.ten : '')), l.tong && l.co ? E('b', { style: 'white-space:nowrap' }, l.cc + '%') : null]), l.tong && l.co ? E('div', { class: 'thanh2' }, E('i', { style: 'width:' + Math.min(100, l.cc) + '%' })) : null,
+      l.tong && l.co ? E('span', { class: 'phu' }, l.co + '/' + l.tong + ' buổi (' + l.pb + '%) · Thời gian ' + l.pg + '%') : null, E('span', {}, LOI_HV[l.dg] || (l.tong ? '' : 'Lớp chưa có buổi nào được tính.'))]);
   }
   function veYC(y) {
     var xong = y.quyet === 'Đã làm';
