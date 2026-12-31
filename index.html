@@ -103,7 +103,7 @@ th small{display:block;min-width:66px;font-weight:400;font-size:12.5px;opacity:.
 (function () {
   'use strict';
   var EXEC = 'https://script.google.com/macros/s/AKfycbwJ4KVSLgNfgipc8QyoytotU0nRhMjeswIdGqcPI1aZJ72CjaJIXLejcEGgpaATjsbH/exec';
-  var VER = '1.15-2026-12-26';
+  var VER = '1.16-2026-12-31';
   var $ = function (i) { return document.getElementById(i); }, M = $('m'), S = { tk: '', btc: false, em: '', lienHe: '' };
   function nho(k, v) { try { if (v === undefined) return sessionStorage.getItem(k) || ''; if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (e) { return ''; } }
   /* Tạo phần tử; chữ luôn đi qua textContent nên không chèn được mã lạ. */
@@ -310,7 +310,7 @@ th small{display:block;min-width:66px;font-weight:400;font-size:12.5px;opacity:.
   }
   function bang(dau, rows, phai) { return E('div', { class: 'cuon' }, E('table', {}, [E('thead', {}, E('tr', {}, dau.map(function (d, i) { return E('th', { class: phai.indexOf(i) >= 0 ? 'r' : null, scope: 'col', 'aria-sort': d.xep || null }, d.nut || d); }))), E('tbody', {}, rows.map(function (r) { return E('tr', {}, r.map(function (c, i) { return E('td', { class: phai.indexOf(i) >= 0 ? 'r' : null }, c); })); }))])); }
   /* Xếp bảng bằng cách bấm tiêu đề cột. cot = [{ ten, k, gt: hàm lấy giá trị, chu: true nếu là chữ }]; cột không có k thì không xếp. st = { k, cao }. */
-  var BAC_EF = ['TEA', 'Pioneer', 'TORs', 'L1', 'L2', 'L3', 'Candidate', 'Dừng'];
+  var BAC_EF = ['TEA', 'Pioneer 6 sao', 'Pioneer', 'TORs', 'L1', 'L2', 'L3', 'Candidate', 'Dừng'];
   function bacEF(c) { var i = BAC_EF.indexOf(c); return !c ? null : i < 0 ? 0 : BAC_EF.length - i; }   // có là EF mà chưa rõ cấp: sau mọi cấp
   function lienMa(ds) { return E('span', {}, [].concat.apply([], ds.map(function (t, i) { return [i ? ', ' : null, E('span', { style: 'white-space:nowrap' }, t)]; }))); }   // mã lớp không bị ngắt giữa chừng
   /* Mã EF dạng STT.Khóa như trong Kho: 16.M5 thì khóa training là M5; mã EWIT.01 thì khóa là E-WIT. */
